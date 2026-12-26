@@ -58,7 +58,7 @@ export function BrochureModal({ open, onClose }: BrochureModalProps) {
           aria-modal="true"
           aria-labelledby="brochure-modal-title"
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-void/85 backdrop-blur-lg p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-void/85 backdrop-blur-lg p-4"
         >
           <motion.div
             initial={{ scale: 0.92, opacity: 0, y: 16 }}
@@ -66,7 +66,7 @@ export function BrochureModal({ open, onClose }: BrochureModalProps) {
             exit={{ scale: 0.94, opacity: 0, y: 10 }}
             transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative rounded-2xl border border-teal-arcane/40 bg-void-elevated shadow-[0_0_80px_rgba(220,38,38,0.28)] max-w-lg w-full p-6 sm:p-8 flex flex-col gap-6 corner-brackets"
+            className="relative rounded-2xl border border-teal-arcane/40 bg-void-elevated shadow-[0_0_80px_rgba(220,38,38,0.28)] max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 flex flex-col gap-5 sm:gap-6 corner-brackets"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">

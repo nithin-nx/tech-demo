@@ -20,14 +20,14 @@ export function PastMemoriesSection() {
   return (
     <section
       id="memories"
-      className="relative min-h-[100svh] flex items-center py-24 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center py-20 pb-24 sm:py-24 overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,4,5,0.45)_0%,transparent_78%)]"
       />
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-8">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-6 sm:gap-8">
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
@@ -80,7 +80,7 @@ export function PastMemoriesSection() {
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-void/80 border border-teal-arcane/55 backdrop-blur-md font-mono text-[10px] font-bold tracking-[0.14em] text-teal-mist tabular-nums">
                     {item.year}
                   </span>
-                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-void/85 border border-parchment/25 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-parchment opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-void/85 border border-parchment/25 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-parchment opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-200">
                     <Maximize2 className="w-3 h-3 text-teal-arcane" aria-hidden="true" />
                     View
                   </span>
@@ -114,7 +114,7 @@ export function PastMemoriesSection() {
             aria-modal="true"
             aria-label={selected.title}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 bg-void/92 backdrop-blur-xl p-4 md:p-8 flex items-center justify-center"
+            className="fixed inset-0 z-[90] bg-void/92 backdrop-blur-xl p-3 sm:p-4 md:p-8 flex items-center justify-center"
           >
             <motion.div
               initial={{ scale: 0.92, opacity: 0, y: 16 }}
@@ -122,7 +122,7 @@ export function PastMemoriesSection() {
               exit={{ scale: 0.94, opacity: 0, y: 10 }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative rounded-2xl border border-teal-arcane/35 bg-void-elevated shadow-[0_0_80px_rgba(0,229,238,0.18)] max-w-3xl w-full overflow-hidden flex flex-col"
+              className="relative rounded-2xl border border-teal-arcane/35 bg-void-elevated shadow-[0_0_80px_rgba(0,229,238,0.18)] max-w-3xl w-full max-h-[90dvh] overflow-y-auto flex flex-col"
             >
               <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-void/90 border-b border-parchment/15">
                 <div>

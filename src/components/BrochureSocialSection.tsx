@@ -12,7 +12,7 @@ export function BrochureSocialSection({ onBrochureClick }: BrochureSocialSection
   return (
     <section
       id="brochure"
-      className="relative min-h-[100svh] flex items-end md:items-center py-24 pb-28 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center py-20 pb-24 sm:py-24 sm:pb-28 overflow-hidden"
     >
       {/* Subtle scrim so the live 3D astrolabe rings & ridge stay vividly visible behind */}
       <div
@@ -20,7 +20,7 @@ export function BrochureSocialSection({ onBrochureClick }: BrochureSocialSection
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,4,5,0.28)_0%,transparent_72%)]"
       />
 
-      <div className="max-w-5xl w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-6">
+      <div className="max-w-5xl w-full mx-auto px-4 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-5 sm:gap-6">
         {/* Compact Sleek Heading */}
         <div className="flex flex-col gap-1.5">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-mist drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
@@ -86,7 +86,7 @@ export function BrochureSocialSection({ onBrochureClick }: BrochureSocialSection
           </motion.div>
 
           {/* Direct Social Cards (5 cols, sleek compact stack) */}
-          <div className="md:col-span-5 grid grid-rows-2 gap-4">
+          <div className="md:col-span-5 grid grid-cols-1 md:grid-rows-2 gap-4">
             <motion.a
               href={SITE_CONFIG.socials.instagram.url}
               target="_blank"

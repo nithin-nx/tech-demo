@@ -20,7 +20,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-[100svh] flex items-center py-20 pb-20 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center py-20 pb-24 sm:pb-20 overflow-hidden"
     >
       {/* Subtle scrim for crisp readability over the 3D summit campus */}
       <div
@@ -28,14 +28,14 @@ export function ContactSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void/45 via-void/55 to-void/75"
       />
 
-      <div className="max-w-5xl w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-5">
+      <div className="max-w-5xl w-full mx-auto px-4 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-5">
         {/* Clean Single-Row Stacked Header (never overlaps 3D building signs) */}
         <div className="flex flex-col gap-1 max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-mist drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
             <Satellite className="w-3.5 h-3.5 text-teal-arcane" aria-hidden="true" />
             08 // Comms &amp; Coordinates
           </span>
-          <h2 className="font-display font-black uppercase text-parchment-bright leading-[0.9] text-[clamp(2.2rem,4.5vw,3.4rem)] drop-shadow-[0_8px_24px_rgba(0,0,0,0.95)] whitespace-nowrap">
+          <h2 className="font-display font-black uppercase text-parchment-bright leading-[0.9] text-[clamp(1.95rem,8vw,3.4rem)] drop-shadow-[0_8px_24px_rgba(0,0,0,0.95)] sm:whitespace-nowrap">
             Contact &amp; Campus
           </h2>
           <p className="font-body text-xs sm:text-sm text-parchment/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
@@ -251,7 +251,7 @@ export function ContactSection() {
                     {route.distance}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-parchment-muted whitespace-nowrap">
+                <span className="font-mono text-[10px] text-parchment-muted sm:whitespace-nowrap">
                   {route.mode}
                 </span>
               </div>

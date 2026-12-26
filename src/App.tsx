@@ -28,10 +28,22 @@ export function App() {
   const lockUntilRef = useRef(0);
   const lenisRef = useRef<Lenis | null>(null);
 
-  const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [showIntro, setShowIntro] = useState(true);
+
+  // Always start from the very top (Homepage / Stop 01) on every page refresh
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+    scrollProgressRef.current = 0;
+    activeStopRef.current = 0;
+    setActiveStop(0);
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -136,8 +148,12 @@ export function App() {
     let gestureHandled = false;
     let lastAbsDelta = 0;
 
+    // Desktop uses strict 1-stop-per-scroll snapping; mobile/narrow screens scroll naturally
+    // so taller stacked cards (Memories, Teaser, FAQ, Contact) are never skipped or clipped.
+    const isDesktopSnap = () => window.innerWidth >= 1024;
+
     const onWheel = (e: WheelEvent) => {
-      if (isModalOpen()) return;
+      if (isModalOpen() || !isDesktopSnap()) return;
       e.preventDefault();
 
       const now = Date.now();
@@ -172,7 +188,7 @@ export function App() {
       touchStartY = e.touches[0]?.clientY ?? 0;
     };
     const onTouchEnd = (e: TouchEvent) => {
-      if (isModalOpen()) return;
+      if (isModalOpen() || !isDesktopSnap()) return;
       if (Date.now() < lockUntilRef.current) return;
       const endY = e.changedTouches[0]?.clientY ?? touchStartY;
       const delta = touchStartY - endY;
@@ -226,6 +242,11 @@ export function App() {
   }, [jumpToStop]);
 
   const handleIntroComplete = useCallback(() => {
+    window.scrollTo(0, 0);
+    scrollProgressRef.current = 0;
+    activeStopRef.current = 0;
+    setActiveStop(0);
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
     setShowIntro(false);
   }, []);
 

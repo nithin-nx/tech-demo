@@ -115,7 +115,7 @@ export function CountdownSection() {
   return (
     <section
       id="countdown"
-      className="relative min-h-[100svh] flex items-start pt-24 sm:pt-28 pb-36 overflow-hidden"
+      className="relative min-h-[100svh] flex items-start pt-20 sm:pt-28 pb-24 sm:pb-36 overflow-hidden"
     >
       {/* Subtle readability veil — leaves the live 3D Chrono Astrolabe & boy climbing right behind! */}
       <div
@@ -123,7 +123,7 @@ export function CountdownSection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,4,5,0.42)_0%,transparent_72%)]"
       />
 
-      <div className="max-w-5xl w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-9">
+      <div className="max-w-5xl w-full mx-auto px-4 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-6 sm:gap-9">
         {/* Centered Chamber Header */}
         <div className="flex flex-col items-center text-center gap-2.5">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-mist drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
@@ -160,9 +160,9 @@ export function CountdownSection() {
             >
               <SpotlightCard
                 tone={unit.tone}
-                className="rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center bg-void/55 border-parchment/20 corner-brackets shadow-[0_18px_46px_rgba(0,0,0,0.55)]"
+                className="rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-center bg-void/55 border-parchment/20 corner-brackets shadow-[0_18px_46px_rgba(0,0,0,0.55)]"
               >
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                <div className="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                   <svg viewBox="0 0 148 148" className="absolute inset-0 w-full h-full -rotate-90">
                     <circle
                       cx="74"
@@ -197,7 +197,7 @@ export function CountdownSection() {
                         animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                         exit={{ y: 22, opacity: 0, filter: 'blur(4px)' }}
                         transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-                        className={`font-mono font-bold tabular-nums leading-none tracking-[-0.04em] text-3xl sm:text-4xl ${unit.glow}`}
+                        className={`font-mono font-bold tabular-nums leading-none tracking-[-0.04em] text-2xl sm:text-4xl ${unit.glow}`}
                       >
                         {unit.value}
                       </motion.span>

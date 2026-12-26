@@ -28,26 +28,26 @@ export function CampusStageOverlay({
         className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden pointer-events-none"
       >
         {/* Top Row: Compact Header on Left + "VIEW IN 3D WORLD" Button centered above the buildings */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-10 lg:px-16 pt-20 sm:pt-24 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
           <div className="max-w-xs">
             <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-teal-mist mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
               <span className="font-mythic text-xs text-parchment">II</span>
               <span className="w-1.5 h-1.5 rounded-full bg-teal-arcane animate-pulse" />
               <span>The Summit Campus</span>
             </div>
-            <h2 className="font-display font-black uppercase text-parchment-bright text-4xl sm:text-5xl leading-[0.86] tracking-wide drop-shadow-[0_6px_24px_rgba(0,0,0,0.92)]">
+            <h2 className="font-display font-black uppercase text-parchment-bright text-3xl sm:text-5xl leading-[0.86] tracking-wide drop-shadow-[0_6px_24px_rgba(0,0,0,0.92)]">
               GEC IDUKKI
             </h2>
           </div>
 
           {/* Prominent VIEW IN 3D WORLD Trigger positioned cleanly above the buildings */}
-          <div className="pointer-events-auto sm:mr-14 flex items-center gap-2.5 self-start">
+          <div className="pointer-events-auto sm:mr-14 flex flex-wrap items-center gap-2 self-start">
             <button
               type="button"
               onClick={() => setOrbitOpen(true)}
-              className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-teal-deep/90 via-void/85 to-crimson-deep/90 border border-teal-arcane/75 backdrop-blur-xl font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-parchment-bright shadow-[0_0_28px_rgba(0,229,238,0.28)] hover:border-parchment hover:shadow-[0_0_36px_rgba(0,229,238,0.5)] transition-all"
+              className="group inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-teal-deep/90 via-void/85 to-crimson-deep/90 border border-teal-arcane/75 backdrop-blur-xl font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-parchment-bright shadow-[0_0_28px_rgba(0,229,238,0.28)] hover:border-parchment hover:shadow-[0_0_36px_rgba(0,229,238,0.5)] transition-all"
             >
-              <Box className="w-4 h-4 text-teal-arcane transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
+              <Box className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-arcane transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
               <span>View in 3D World</span>
             </button>
 
@@ -65,8 +65,8 @@ export function CampusStageOverlay({
         </div>
 
         {/* Bottom quick-focus selector pills + landmark detail card */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-16 pb-20 flex flex-wrap items-end justify-between gap-4">
-          <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+        <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-10 lg:px-16 pb-24 sm:pb-20 flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-end justify-between gap-3 sm:gap-4">
+          <div className="pointer-events-auto flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0">
             {CAMPUS_LANDMARKS.map((lm) => {
               const isSelected = focusedLandmarkId === lm.id;
               return (
@@ -75,7 +75,7 @@ export function CampusStageOverlay({
                   type="button"
                   onClick={() => onSelectLandmark(isSelected ? null : lm.id)}
                   style={{ borderColor: isSelected ? undefined : `${lm.color}88` }}
-                  className={`px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.14em] border backdrop-blur-md transition-all ${
+                  className={`px-3 py-1.5 sm:py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.14em] border backdrop-blur-md transition-all whitespace-nowrap shrink-0 ${
                     isSelected
                       ? 'bg-crimson text-parchment-bright border-parchment shadow-[0_0_20px_rgba(220,38,38,0.6)]'
                       : 'bg-void/65 text-parchment hover:text-teal-mist hover:bg-void/85'

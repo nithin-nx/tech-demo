@@ -16,6 +16,21 @@
     overflow-x: hidden;
     background-color: #070405;
     color: #f4ead5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  /* Subtle horizontal scrollbars for mobile pill strips */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   :focus-visible {

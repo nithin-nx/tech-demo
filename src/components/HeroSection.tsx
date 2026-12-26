@@ -28,20 +28,20 @@ export function HeroSection({ onBrochureClick: _onBrochureClick }: HeroSectionPr
       {/* Clean Lower-Left Brand Lockup */}
       <motion.div
         style={{ y: copyY, opacity: copyOpacity }}
-        className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-16 pb-14 sm:pb-20 flex flex-col items-start text-left"
+        className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-10 lg:px-16 pb-24 sm:pb-20 flex flex-col items-start text-left"
       >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-void/55 border border-teal-arcane/55 backdrop-blur-md mb-2.5"
+          className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-void/55 border border-teal-arcane/55 backdrop-blur-md mb-2 sm:mb-2.5 max-w-full"
         >
-          <Sparkles className="w-3 h-3 text-teal-arcane" aria-hidden="true" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-parchment">
+          <Sparkles className="w-3 h-3 text-teal-arcane shrink-0" aria-hidden="true" />
+          <span className="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-parchment">
             {SITE_CONFIG.institutionShort}
           </span>
           <span className="text-parchment/40">•</span>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-crimson-ember tabular-nums">
+          <span className="font-mono text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-crimson-ember tabular-nums">
             {SITE_CONFIG.displayDate}
           </span>
         </motion.div>
@@ -50,7 +50,7 @@ export function HeroSection({ onBrochureClick: _onBrochureClick }: HeroSectionPr
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-black uppercase leading-[0.84] tracking-[-0.02em] text-[clamp(3.2rem,7.8vw,5.8rem)] text-parchment-bright drop-shadow-[0_6px_26px_rgba(0,0,0,0.92)]"
+          className="font-display font-black uppercase leading-[0.84] tracking-[-0.02em] text-[clamp(2.85rem,13vw,5.8rem)] text-parchment-bright drop-shadow-[0_6px_26px_rgba(0,0,0,0.92)]"
         >
           ADVAYA <span className="text-shimmer animate-shimmer">&apos;27</span>
         </motion.h1>

@@ -60,12 +60,16 @@ export function HangingAdvayaLogo() {
   });
 
   const pickRandomWaypoint = (w: number, h: number) => {
-    const padX = Math.min(200, Math.max(115, w * 0.14));
-    const minY = 92; // safely below navbar
-    const maxY = Math.max(minY + 60, h * 0.42); // keep logo cleanly above lower title
+    const isMobile = w < 640;
+    const padX = isMobile ? Math.max(82, w * 0.25) : Math.min(200, Math.max(115, w * 0.14));
+    const minY = isMobile ? 84 : 92; // safely below navbar
+    const maxY = isMobile
+      ? Math.max(minY + 36, h * 0.24)
+      : Math.max(minY + 60, h * 0.42); // keep logo cleanly above lower title
+    const safeSpanX = Math.max(16, w - padX * 2);
     return {
-      x: padX + Math.random() * Math.max(80, w - padX * 2),
-      y: minY + Math.random() * Math.max(40, maxY - minY),
+      x: padX + Math.random() * safeSpanX,
+      y: minY + Math.random() * Math.max(24, maxY - minY),
     };
   };
 
@@ -79,10 +83,15 @@ export function HangingAdvayaLogo() {
       const s = sim.current;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      const isMobile = w < 640;
+      const jetW = isMobile ? 120 : 170;
+      const jetH = isMobile ? 54 : 76;
+      const payloadW = isMobile ? 156 : 220;
+      const chainLen = isMobile ? 46 : REST_CHAIN_LEN;
 
       if (!s.init) {
-        s.jx = Math.min(w - 220, Math.max(220, w * 0.68));
-        s.jy = Math.max(130, h * 0.22);
+        s.jx = isMobile ? w * 0.54 : Math.min(w - 220, Math.max(220, w * 0.68));
+        s.jy = isMobile ? Math.max(96, h * 0.16) : Math.max(130, h * 0.22);
         const wp = pickRandomWaypoint(w, h);
         s.tx = wp.x;
         s.ty = wp.y;
@@ -161,7 +170,9 @@ export function HangingAdvayaLogo() {
       // Render Jet
       if (jetRef.current) {
         const pitch = Math.max(-14, Math.min(14, s.jvy * 3.8 * s.facing));
-        jetRef.current.style.transform = `translate3d(${s.jx - 85}px, ${s.jy - 38}px, 0) rotate(${pitch}deg)`;
+        jetRef.current.style.width = `${jetW}px`;
+        jetRef.current.style.height = `${jetH}px`;
+        jetRef.current.style.transform = `translate3d(${s.jx - jetW / 2}px, ${s.jy - jetH / 2}px, 0) rotate(${pitch}deg)`;
       }
       if (jetFlipRef.current) {
         jetFlipRef.current.style.transform = `scaleX(${s.facing})`;
@@ -177,9 +188,9 @@ export function HangingAdvayaLogo() {
 
       // Dynamic chain connecting Jet belly cargo hook → Hanging Logo top ring
       const hookX = s.jx;
-      const hookY = s.jy + 16;
+      const hookY = s.jy + (isMobile ? 11 : 16);
       const logoTopX = hookX + s.ox;
-      const logoTopY = hookY + REST_CHAIN_LEN + s.oy;
+      const logoTopY = hookY + chainLen + s.oy;
 
       if (chainLineRef.current) {
         chainLineRef.current.setAttribute('x1', String(hookX));
@@ -208,7 +219,8 @@ export function HangingAdvayaLogo() {
 
       // Render Hanging Logo Payload
       if (payloadRef.current) {
-        payloadRef.current.style.transform = `translate3d(${logoTopX - 110}px, ${logoTopY}px, 0) rotate(${s.angle}deg)`;
+        payloadRef.current.style.width = `${payloadW}px`;
+        payloadRef.current.style.transform = `translate3d(${logoTopX - payloadW / 2}px, ${logoTopY}px, 0) rotate(${s.angle}deg)`;
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -255,10 +267,13 @@ export function HangingAdvayaLogo() {
   const onPayloadPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
     if (!s.dragging) return;
+    const isMobile = (containerRef.current?.clientWidth || window.innerWidth) < 640;
+    const maxX = isMobile ? 95 : 200;
+    const maxY = isMobile ? 95 : 165;
     const rawX = e.clientX - s.grabOffsetX;
     const rawY = e.clientY - s.grabOffsetY;
-    const clampedX = Math.max(-200, Math.min(200, rawX));
-    const clampedY = Math.max(-35, Math.min(165, rawY));
+    const clampedX = Math.max(-maxX, Math.min(maxX, rawX));
+    const clampedY = Math.max(-25, Math.min(maxY, rawY));
     s.ovx = (clampedX - s.ox) * 0.9;
     s.ovy = (clampedY - s.oy) * 0.9;
     s.ox = clampedX;
@@ -457,10 +472,10 @@ export function HangingAdvayaLogo() {
         />
 
         {/* BIG Chained ADVAYA Emblem (Clean — zero lock symbol!) */}
-        <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+        <div className="relative w-32 h-32 sm:w-52 sm:h-52 flex items-center justify-center">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-3 rounded-full blur-2xl opacity-50"
+            className="pointer-events-none absolute inset-2 sm:inset-3 rounded-full blur-2xl opacity-50"
             style={{
               background:
                 'radial-gradient(circle, rgba(0,229,238,0.45) 0%, rgba(220,38,38,0.24) 60%, transparent 80%)',
@@ -469,7 +484,7 @@ export function HangingAdvayaLogo() {
 
           <AdvayaMark
             variant="teal"
-            className="w-36 h-36 sm:w-44 sm:h-44 opacity-90 drop-shadow-[0_14px_34px_rgba(0,0,0,0.88)]"
+            className="w-28 h-28 sm:w-44 sm:h-44 opacity-90 drop-shadow-[0_14px_34px_rgba(0,0,0,0.88)]"
           />
 
           {/* Crossed Forged Chains Tightly Binding the Logo */}
@@ -521,11 +536,11 @@ export function HangingAdvayaLogo() {
         </div>
 
         {/* Bold COMING SOON right underneath the hanging logo */}
-        <div className="flex flex-col items-center gap-1 -mt-2">
-          <span className="font-display font-black italic uppercase tracking-[0.22em] text-2xl sm:text-3xl text-parchment-bright drop-shadow-[0_6px_22px_rgba(0,0,0,0.95)] whitespace-nowrap">
+        <div className="flex flex-col items-center gap-0.5 sm:gap-1 -mt-2">
+          <span className="font-display font-black italic uppercase tracking-[0.16em] sm:tracking-[0.22em] text-xl sm:text-3xl text-parchment-bright drop-shadow-[0_6px_22px_rgba(0,0,0,0.95)] whitespace-nowrap">
             Coming Soon
           </span>
-          <span className="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-teal-mist/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] whitespace-nowrap">
+          <span className="font-mono text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-teal-mist/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] whitespace-nowrap">
             {showUnlock ? `Dropping ${SITE_CONFIG.displayDate}` : 'Drag or Click Jet'}
           </span>
         </div>

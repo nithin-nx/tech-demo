@@ -26,14 +26,14 @@ export function FestTeaserSection() {
   return (
     <section
       id="highlights"
-      className="relative min-h-[100svh] flex items-center py-24 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center py-20 pb-24 sm:py-24 overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,4,5,0.42)_0%,transparent_78%)]"
       />
 
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-8">
+      <div className="max-w-5xl w-full mx-auto px-4 sm:px-10 lg:px-16 relative z-10 flex flex-col gap-6 sm:gap-8">
         <div className="flex flex-col gap-1.5">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-arcane">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -56,7 +56,7 @@ export function FestTeaserSection() {
             >
               <SpotlightCard
                 tone={track.tone}
-                className="group w-full min-h-[290px] sm:min-h-[320px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-10 corner-brackets shadow-[0_20px_54px_rgba(0,0,0,0.65)]"
+                className="group w-full min-h-[220px] sm:min-h-[320px] rounded-2xl p-5 sm:p-8 flex flex-col justify-between gap-7 sm:gap-10 corner-brackets shadow-[0_20px_54px_rgba(0,0,0,0.65)]"
               >
                 <div className="flex flex-col gap-5">
                   <div className="flex items-start justify-between gap-4">

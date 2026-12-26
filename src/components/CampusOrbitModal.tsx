@@ -105,8 +105,12 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
     scene.background = new THREE.Color(0x161224);
     scene.fog = new THREE.FogExp2(0x1d162c, 0.011);
 
-    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 200);
-    camera.position.set(0, 14, 29);
+    const getOrbitFov = (aspect: number) => (aspect < 1 ? Math.min(64, 48 + (1 - aspect) * 28) : 48);
+    const aspect0 = width / height;
+    const camera = new THREE.PerspectiveCamera(getOrbitFov(aspect0), aspect0, 0.1, 200);
+    const defaultZ = aspect0 < 1 ? 29 + (1 - aspect0) * 20 : 29;
+    const defaultY = aspect0 < 1 ? 14 + (1 - aspect0) * 6 : 14;
+    camera.position.set(0, defaultY, defaultZ);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -347,6 +351,7 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
+      camera.fov = getOrbitFov(w / h);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -381,7 +386,11 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
     // Store fly-to trigger on the container so React pill buttons can steer the camera
     (container as HTMLDivElement & { __flyTo?: (id: string | null) => void }).__flyTo = (id: string | null) => {
       if (!id) {
-        focusGoalRef.current = { cam: new THREE.Vector3(0, 14, 29), target: new THREE.Vector3(0, 2.2, 0) };
+        const a = (container.clientWidth || window.innerWidth) / Math.max(1, container.clientHeight || window.innerHeight);
+        focusGoalRef.current = {
+          cam: new THREE.Vector3(0, a < 1 ? 14 + (1 - a) * 6 : 14, a < 1 ? 29 + (1 - a) * 20 : 29),
+          target: new THREE.Vector3(0, 2.2, 0),
+        };
         return;
       }
       const lm = localCoords.find((l) => l.id === id);
@@ -428,24 +437,25 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
           <div ref={mountRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
 
           {/* Top Bar HUD */}
-          <div className="pointer-events-none relative z-10 flex items-center justify-between gap-4 px-4 sm:px-8 pt-4 sm:pt-6">
-            <div className="pointer-events-auto inline-flex items-center gap-3 px-4 py-2 rounded-full bg-void/75 border border-parchment/20 backdrop-blur-xl">
-              <span className="h-2 w-2 rounded-full bg-teal-arcane animate-pulse" />
-              <div className="flex flex-col leading-none">
-                <span className="font-display font-black uppercase text-lg sm:text-xl text-parchment-bright tracking-wide">
+          <div className="pointer-events-none relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 px-3 sm:px-8 pt-[max(0.9rem,env(safe-area-inset-top))] sm:pt-6">
+            <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-void/75 border border-parchment/20 backdrop-blur-xl self-start max-w-full">
+              <span className="h-2 w-2 rounded-full bg-teal-arcane animate-pulse shrink-0" />
+              <div className="flex flex-col leading-none min-w-0">
+                <span className="font-display font-black uppercase text-base sm:text-xl text-parchment-bright tracking-wide truncate">
                   GEC IDUKKI • 3D WORLD
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-parchment-muted">
-                  Drag to Orbit • Scroll to Zoom • Right-Drag to Pan
+                <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-parchment-muted">
+                  <span className="sm:hidden">Drag to Orbit • Pinch to Zoom</span>
+                  <span className="hidden sm:inline">Drag to Orbit • Scroll to Zoom • Right-Drag to Pan</span>
                 </span>
               </div>
             </div>
 
-            <div className="pointer-events-auto flex items-center gap-2">
+            <div className="pointer-events-auto flex items-center gap-2 self-end sm:self-auto">
               <button
                 type="button"
                 onClick={() => setAutoRotate((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-void/75 border border-parchment/25 backdrop-blur-xl font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment hover:border-teal-arcane hover:text-teal-mist transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-void/75 border border-parchment/25 backdrop-blur-xl font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment hover:border-teal-arcane hover:text-teal-mist transition-colors"
               >
                 {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span className="hidden sm:inline">{autoRotate ? 'Pause Orbit' : 'Auto Orbit'}</span>
@@ -457,7 +467,7 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
                   setAutoRotate(true);
                   handleSelectBuilding(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-void/75 border border-parchment/25 backdrop-blur-xl font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment hover:border-teal-arcane hover:text-teal-mist transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-void/75 border border-parchment/25 backdrop-blur-xl font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment hover:border-teal-arcane hover:text-teal-mist transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Reset</span>
@@ -467,7 +477,7 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Exit 3D world view"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-crimson-deep/90 border border-crimson-ember/70 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-parchment-bright hover:border-teal-arcane transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-crimson-deep/90 border border-crimson-ember/70 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-parchment-bright hover:border-teal-arcane transition-colors"
               >
                 <X className="w-4 h-4" />
                 <span>Exit</span>
@@ -476,8 +486,8 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
           </div>
 
           {/* Bottom Building Quick-Fly Bar */}
-          <div className="pointer-events-none relative z-10 mt-auto pb-5 px-4 sm:px-8 flex justify-center">
-            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl bg-void/75 border border-parchment/20 backdrop-blur-xl">
+          <div className="pointer-events-none relative z-10 mt-auto pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-5 px-3 sm:px-8 flex justify-center">
+            <div className="pointer-events-auto flex flex-nowrap overflow-x-auto no-scrollbar max-w-full sm:flex-wrap items-center sm:justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-void/75 border border-parchment/20 backdrop-blur-xl">
               {CAMPUS_LANDMARKS.map((lm) => {
                 const isSelected = activeId === lm.id;
                 return (
@@ -486,7 +496,7 @@ export function CampusOrbitModal({ open, onClose }: CampusOrbitModalProps) {
                     type="button"
                     onClick={() => handleSelectBuilding(isSelected ? null : lm.id)}
                     style={{ borderColor: isSelected ? undefined : `${lm.color}88` }}
-                    className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.14em] border transition-all ${
+                    className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.14em] border transition-all whitespace-nowrap shrink-0 ${
                       isSelected
                         ? 'bg-crimson text-parchment-bright border-parchment shadow-[0_0_20px_rgba(220,38,38,0.6)]'
                         : 'bg-void/65 text-parchment hover:text-teal-mist'

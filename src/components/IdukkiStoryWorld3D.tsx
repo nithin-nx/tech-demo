@@ -228,7 +228,8 @@ export function IdukkiStoryWorld3D({
     scene.background = fogColor.clone();
     scene.fog = new THREE.FogExp2(0x1f1930, 0.0108);
 
-    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 200);
+    const getResponsiveFov = (aspect: number) => (aspect < 1 ? Math.min(64, 48 + (1 - aspect) * 28) : 48);
+    const camera = new THREE.PerspectiveCamera(getResponsiveFov(width / height), width / height, 0.1, 200);
 
     // Lists for clean disposal
     const geometries: THREE.BufferGeometry[] = [];
@@ -757,6 +758,7 @@ export function IdukkiStoryWorld3D({
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
+      camera.fov = getResponsiveFov(w / h);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -857,19 +859,21 @@ export function IdukkiStoryWorld3D({
       // - Stop 02 (with clicked pin): focuses selected building
       // - Stops 01–02: scenic story rail over foothills & campus
       // - Stops 03–07 (from Countdown onward!): DYNAMIC OVER-THE-SHOULDER FOLLOW CAM right behind the boy walking straight toward GEC Idukki!
+      const portraitPull = camera.aspect < 1 ? (1 - camera.aspect) * 18 : 0;
       const focused = CAMPUS_LANDMARKS.find((l) => l.id === focusedRef.current);
       if (focused && smoothProgress > 0.06 && smoothProgress < 0.32) {
         desiredCam.set(
           focused.camOffset[0] + pointer.x * 0.8,
-          focused.camOffset[1] - pointer.y * 0.5,
-          focused.camOffset[2]
+          focused.camOffset[1] - pointer.y * 0.5 + portraitPull * 0.12,
+          focused.camOffset[2] + portraitPull * 0.45
         );
         desiredLook.set(focused.worldPos[0], focused.worldPos[1] + 0.8, focused.worldPos[2]);
       } else if (smoothProgress < 0.26) {
         camRail.getPoint(smoothProgress, desiredCam);
         lookRail.getPoint(smoothProgress, desiredLook);
         desiredCam.x += pointer.x * 1.1;
-        desiredCam.y -= pointer.y * 0.65;
+        desiredCam.y += portraitPull * 0.22 - pointer.y * 0.65;
+        desiredCam.z += portraitPull * 0.95;
       } else {
         // Blend smoothly from rail at 0.26 into cinematic tracking shot behind the boy!
         const followBlend = Math.min(1, (smoothProgress - 0.26) / 0.08);
@@ -878,8 +882,8 @@ export function IdukkiStoryWorld3D({
 
         // Gentle side sway as the story progresses from Stop 03 → Stop 07
         const sideSway = Math.sin((smoothProgress - 0.26) * Math.PI * 3.0) * 2.2;
-        const followDist = 7.4 - (smoothProgress - 0.26) * 1.4;
-        const followHeight = 3.8 + (smoothProgress - 0.26) * 1.1;
+        const followDist = 7.4 - (smoothProgress - 0.26) * 1.4 + portraitPull * 0.38;
+        const followHeight = 3.8 + (smoothProgress - 0.26) * 1.1 + portraitPull * 0.1;
 
         const followCamX = boyPos.x - trailDir.x * followDist + trailRight.x * sideSway + pointer.x * 1.15;
         const followCamY = boyPos.y + followHeight - pointer.y * 0.55;
@@ -959,7 +963,7 @@ export function IdukkiStoryWorld3D({
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 z-0 h-screen w-screen pointer-events-none"
+      className="fixed inset-0 z-0 h-[100dvh] w-full pointer-events-none"
     />
   );
 }

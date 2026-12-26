@@ -17,14 +17,14 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative min-h-[100svh] flex items-center py-28 pb-32 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center py-20 pb-24 sm:py-28 sm:pb-32 overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-void/30 to-void/45"
       />
 
-      <div className="max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-20 relative z-10">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-10 lg:px-20 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Compact Left Header — leaves the 3D world open and breathing */}
           <div className="lg:col-span-5 flex flex-col gap-3.5 max-w-sm">
